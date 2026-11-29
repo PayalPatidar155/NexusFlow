@@ -8,6 +8,7 @@ export const sendWebhook = async (url, payload) => {
     }
 
     const parsedUrl = new URL(url);
+    
 
     // Only HTTPS webhooks are allowed
     if (parsedUrl.protocol !== "https:") {
