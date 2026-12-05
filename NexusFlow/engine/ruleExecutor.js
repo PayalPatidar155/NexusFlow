@@ -8,13 +8,42 @@ export const executeWorkflow = async (workflow, telemetry) => {
   // 1. Validate workflow
   validateWorkflow(workflow);
 
-  // 2. Compile workflow
+  // 2. Validate incoming telemetry
+  if (
+    !telemetry ||
+    typeof telemetry.value !== "number" ||
+    !Number.isFinite(telemetry.value)
+  ) {
+    throw new Error("Invalid telemetry value");
+  }
+
+  if (!telemetry.sensorId) {
+    throw new Error("Sensor ID is required");
+  }
+
+  // 3. Check sensor ID with workflow
+  const sensorNode = workflow.nodes.find(
+    (node) => node.type === "sensor"
+  );
+
+  if (!sensorNode) {
+    throw new Error("Sensor node not found in workflow");
+  }
+
+  if (
+    sensorNode.data?.sensorId &&
+    sensorNode.data.sensorId !== telemetry.sensorId
+  ) {
+    throw new Error("Sensor ID does not match workflow");
+  }
+
+  // 4. Compile workflow
   const executionOrder = compileWorkflow(workflow);
 
   let currentValue = telemetry.value;
   const results = [];
 
-  // 3. Execute nodes
+  // 5. Execute nodes
   for (const nodeId of executionOrder) {
     const node = workflow.nodes.find(
       (item) => item.id === nodeId
@@ -155,7 +184,7 @@ export const executeWorkflow = async (workflow, telemetry) => {
     }
   }
 
-  // 4. Return execution result
+  // 6. Return execution result
   return {
     success: true,
     results

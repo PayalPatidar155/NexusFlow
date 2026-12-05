@@ -7,7 +7,7 @@ import { executeWorkflow } from "../engine/ruleExecutor.js";
 test("Should generate alert when temperature is above 80", async () => {
   const workflow = {
     nodes: [
-      { id: "sensor-1", type: "sensor", data: {} },
+      { id: "sensor-1", type: "sensor", data: { sensorId: "TURBINE_01" } },
       {
         id: "condition-1",
         type: "condition",
@@ -25,7 +25,10 @@ test("Should generate alert when temperature is above 80", async () => {
     ]
   };
 
-  const result = await executeWorkflow(workflow, { value: 90 });
+  const result = await executeWorkflow(workflow, {
+    sensorId: "TURBINE_01",
+    value: 90
+  });
 
   assert.equal(result.success, true);
   assert.equal(result.results.length, 2);
@@ -37,7 +40,7 @@ test("Should generate alert when temperature is above 80", async () => {
 test("Should not generate alert when temperature is below 80", async () => {
   const workflow = {
     nodes: [
-      { id: "sensor-1", type: "sensor", data: {} },
+      { id: "sensor-1", type: "sensor", data: { sensorId: "TURBINE_01" } },
       {
         id: "condition-1",
         type: "condition",
@@ -55,7 +58,10 @@ test("Should not generate alert when temperature is below 80", async () => {
     ]
   };
 
-  const result = await executeWorkflow(workflow, { value: 60 });
+  const result = await executeWorkflow(workflow, {
+    sensorId: "TURBINE_01",
+    value: 60
+  });
 
   assert.equal(result.success, true);
   assert.equal(result.results.length, 1);
@@ -66,7 +72,7 @@ test("Should not generate alert when temperature is below 80", async () => {
 test("Should calculate moving average before condition", async () => {
   const workflow = {
     nodes: [
-      { id: "sensor-1", type: "sensor", data: {} },
+      { id: "sensor-1", type: "sensor", data: { sensorId: "TURBINE_01" } },
       {
         id: "average-1",
         type: "movingAverage",
@@ -91,6 +97,8 @@ test("Should calculate moving average before condition", async () => {
   };
 
   const result = await executeWorkflow(workflow, {
+    sensorId: "TURBINE_01",
+    value: 80,
     values: [60, 70, 80]
   });
 
@@ -104,7 +112,7 @@ test("Should calculate moving average before condition", async () => {
 test("Should execute math node correctly", async () => {
   const workflow = {
     nodes: [
-      { id: "sensor-1", type: "sensor", data: {} },
+      { id: "sensor-1", type: "sensor", data: { sensorId: "TURBINE_01" } },
       {
         id: "math-1",
         type: "math",
@@ -128,7 +136,10 @@ test("Should execute math node correctly", async () => {
     ]
   };
 
-  const result = await executeWorkflow(workflow, { value: 90 });
+  const result = await executeWorkflow(workflow, {
+    sensorId: "TURBINE_01",
+    value: 90
+  });
 
   assert.equal(result.success, true);
   assert.equal(
@@ -145,11 +156,11 @@ test("Should execute math node correctly", async () => {
   );
 });
 
-// Test 5: Webhook with missing URL (no real network request)
+// Test 5: Webhook with missing URL
 test("Should report webhook failure when URL is missing", async () => {
   const workflow = {
     nodes: [
-      { id: "sensor-1", type: "sensor", data: {} },
+      { id: "sensor-1", type: "sensor", data: { sensorId: "TURBINE_01" } },
       {
         id: "webhook-1",
         type: "webhook",
@@ -161,7 +172,10 @@ test("Should report webhook failure when URL is missing", async () => {
     ]
   };
 
-  const result = await executeWorkflow(workflow, { value: 90 });
+  const result = await executeWorkflow(workflow, {
+    sensorId: "TURBINE_01",
+    value: 90
+  });
 
   const webhookResult = result.results.find(
     item => item.type === "webhook"

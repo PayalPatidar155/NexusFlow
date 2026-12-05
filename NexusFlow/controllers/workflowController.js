@@ -1,4 +1,7 @@
-import * as workflowService from "../services/workflowService.js";
+
+
+import * as workflowService from "../services/workflowServices.js";
+
 
 // Create workflow
 export const createWorkflow = async (req, res) => {
