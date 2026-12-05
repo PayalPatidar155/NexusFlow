@@ -1,3 +1,4 @@
+import { socket } from "../socket";
 import { useState, useEffect } from "react";
 import { Play, Pause } from "lucide-react";
 import { sensors, generateValue, getStatus, nowLabel } from "../data/telemetryData";
@@ -23,7 +24,37 @@ function LiveTelemetry() {
   const [history, setHistory] = useState(createInitialHistory);
   const [selectedId, setSelectedId] = useState(sensors[0].id);
   const [isLive, setIsLive] = useState(true);
+useEffect(() => {
+  const onTelemetry = (data) => {
+    console.log("Live Telemetry:", data);
+    const id = data.sensorId;
+    setHistory((prev) => {
+      if (!prev[id]) return prev;
+      const point = { time: nowLabel(), value: data.value };
+      return { ...prev, [id]: [...prev[id], point].slice(-MAX_POINTS) };
+    });
+  };
+  const onResult = (result) => console.log("Workflow Result:", result);
+  const onAlert = (alert) => console.log("New Alert Received:", alert);
 
+  socket.on("telemetry:received", onTelemetry);
+  socket.on("workflow:execution-result", onResult);
+  socket.on("alert:new", onAlert);
+
+  return () => {
+    socket.off("telemetry:received", onTelemetry);
+    socket.off("workflow:execution-result", onResult);
+    socket.off("alert:new", onAlert);
+  };
+}, []);
+
+const sendTest = () => {
+  socket.emit("telemetry:send", {
+    sensorId: "TURBINE_01",
+    value: 95,
+    values: [90, 92, 94, 95],
+  });
+};
   // Runs every 2 seconds while isLive is true
   useEffect(() => {
     if (!isLive) return;
@@ -64,7 +95,13 @@ function LiveTelemetry() {
           {isLive ? <Pause size={16} /> : <Play size={16} />}
           {isLive ? "Pause" : "Resume"}
         </button>
-      </div>
+        <button
+          onClick={sendTest}
+          className="px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700"
+        >
+         Send Test Data
+        </button>
+        </div>
 
       {/* Reading cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
