@@ -11,8 +11,6 @@
 > 🌐 A website to watch IoT sensor data (🌡️ temperature, 📈 pressure) and create alert rules without coding.
 > This repo has the **frontend** part.
 
----
-
 ## ✅ Progress
 
 | Week | Status | Work |
@@ -21,8 +19,6 @@
 | 📄 Week 2 | ✅ Done | All pages with dummy data |
 | 🔌 Week 3 | ⏳ Next | Backend + live data |
 | 🚀 Week 4 | ⏳ Next | Integration, testing, demo |
-
----
 
 ## 🧱 Week 1 – Foundation
 
@@ -48,8 +44,6 @@
 
 > ℹ️ All pages use **dummy data** for now.
 
----
-
 ## 🛠️ Tech Used
 
 | Tool | Why |
@@ -62,8 +56,6 @@
 | 🌐 Axios | API calls (Week 3) |
 | 🔴 Socket.IO Client | Live data (Week 3) |
 
----
-
 ## ▶️ How to Run
 
 ```bash
@@ -75,8 +67,6 @@ npm run dev
 
 Open 👉 http://localhost:5173
 
----
-
 ## 📁 Folders
 
 - 🧩 `src/components`: reusable parts
@@ -84,8 +74,6 @@ Open 👉 http://localhost:5173
 - 🧱 `src/layouts`: sidebar + navbar frame
 - 🗂️ `src/data`: dummy data
 - 🔌 `src/services`: API code (Week 3)
-
----
 
 ## 📸 Screenshots
 
@@ -97,8 +85,6 @@ Open 👉 http://localhost:5173
 ![Settings](screenshots/settings.png)
 ![Login](screenshots/login.png)
 
----
-
 ## 🔜 Next (Week 3–4)
 
 - 🔌 Connect backend APIs
@@ -106,8 +92,6 @@ Open 👉 http://localhost:5173
 - ⏳ Loading and error messages
 - 🔀 Add Member 2's workflow builder
 - 🧪 Testing and final demo
-
----
 
 ## 👥 Team
 
@@ -117,3 +101,4 @@ Open 👉 http://localhost:5173
 | 👤 Member 2 | 🔀 Workflow builder |
 | 👤 Member 3 | 🗄️ Backend |
 | 👤 Member 4 | [role] |
+

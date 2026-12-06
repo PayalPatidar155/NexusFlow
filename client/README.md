@@ -1,16 +1,116 @@
-# React + Vite
+<h1 align="center">⚡ NexusFlow – Frontend</h1>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind-CSS-06B6D4?logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/Status-Week%202%20Done-success" />
+  <img src="https://img.shields.io/badge/Data-Dummy-orange" />
+</p>
 
-Currently, two official plugins are available:
+> 🌐 A website to watch IoT sensor data (🌡️ temperature, 📈 pressure) and create alert rules without coding.
+> This repo has the **frontend** part.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✅ Progress
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Week | Status | Work |
+| --- | --- | --- |
+| 🧱 Week 1 | ✅ Done | Setup, Sidebar, Navbar, Dashboard |
+| 📄 Week 2 | ✅ Done | All pages with dummy data |
+| 🔌 Week 3 | ⏳ Next | Backend + live data |
+| 🚀 Week 4 | ⏳ Next | Integration, testing, demo |
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🧱 Week 1 – Foundation
+
+- ⚙️ React + Vite + Tailwind setup
+- 🧭 Sidebar, Navbar and routing
+- 📊 Dashboard:
+  - 🔢 4 KPI cards (Total Sensors, Active Sensors, Active Rules, Critical Alerts)
+  - 🌡️ Temperature chart
+  - 📈 Pressure chart
+  - 🔔 Recent Alerts
+  - 🖥️ Device Status table
+- 📱 Works on mobile and desktop
+
+## 📄 Week 2 – All Pages
+
+- 🔐 Login and Register
+- 🖥️ Devices: search, filter, add device
+- ⚡ Live Telemetry: live-style readings
+- 🔀 Workflows: rule list and preview
+- 🚨 Alerts: filters and Resolve button
+- ⚙️ Settings: limits, switches, Save and Reset
+- 🧩 Reusable components
+
+> ℹ️ All pages use **dummy data** for now.
+
+---
+
+## 🛠️ Tech Used
+
+| Tool | Why |
+| --- | --- |
+| ⚛️ React + Vite | Build the website |
+| 🎨 Tailwind CSS | Design |
+| 🧭 React Router | Page navigation |
+| 📊 Recharts | Charts |
+| 🔣 Lucide React | Icons |
+| 🌐 Axios | API calls (Week 3) |
+| 🔴 Socket.IO Client | Live data (Week 3) |
+
+---
+
+## ▶️ How to Run
+
+```bash
+git clone <your-repo-url>
+cd nexusflow-frontend
+npm install
+npm run dev
+```
+
+Open 👉 http://localhost:5173
+
+---
+
+## 📁 Folders
+
+- 🧩 `src/components`: reusable parts
+- 📄 `src/pages`: one file per page
+- 🧱 `src/layouts`: sidebar + navbar frame
+- 🗂️ `src/data`: dummy data
+- 🔌 `src/services`: API code (Week 3)
+
+---
+
+## 📸 Screenshots
+
+![Dashboard](screenshots/dashboard.png)
+![Devices](screenshots/devices.png)
+![Live Telemetry](screenshots/telemetry.png)
+![Alerts](screenshots/alerts.png)
+
+---
+
+## 🔜 Next (Week 3–4)
+
+- 🔌 Connect backend APIs
+- ⚡ Real-time data with Socket.IO
+- ⏳ Loading and error messages
+- 🔀 Add Member 2's workflow builder
+- 🧪 Testing and final demo
+
+---
+
+## 👥 Team
+
+| Member | Role |
+| --- | --- |
+| 👤 Member 1 | 🎨 Frontend (this repo) |
+| 👤 Member 2 | 🔀 Workflow builder |
+| 👤 Member 3 | 🗄️ Backend |
+| 👤 Member 4 | [role] |
