@@ -7,6 +7,11 @@ const telemetrySchema = new mongoose.Schema({
         required: true,
         trim: true
     },
+    deviceId: {
+        type: String,
+        required: true,
+        trim: true
+    },
     temperature: {
         type: Number,
         required: true,

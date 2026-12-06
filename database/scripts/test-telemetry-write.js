@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const connectDB = require('../config/db');
 const Telemetry = require('../models/Telemetry');
@@ -13,6 +14,7 @@ async function testMultipleSensorData() {
         const testData = [
             {
                 sensorId: `TEMP_SENSOR_${uniqueId}`,
+                deviceId: `TEMP_DEVICE_${uniqueId}`,
                 temperature: 85,
                 pressure: 40,
                 humidity: 55,
@@ -20,6 +22,7 @@ async function testMultipleSensorData() {
             },
             {
                 sensorId: `PRESSURE_SENSOR_${uniqueId}`,
+                deviceId: `PRESSURE_DEVICE_${uniqueId}`,
                 temperature: 30,
                 pressure: 120,
                 humidity: 60,
@@ -27,6 +30,7 @@ async function testMultipleSensorData() {
             },
             {
                 sensorId: `HUMIDITY_SENSOR_${uniqueId}`,
+                deviceId: `HUMIDITY_DEVICE_${uniqueId}`,
                 temperature: 28,
                 pressure: 45,
                 humidity: 75,
@@ -54,12 +58,13 @@ async function testMultipleSensorData() {
             );
 
             assert.ok(actual, `Sensor ${expected.sensorId} not found`);
+            assert.strictEqual(actual.deviceId, expected.deviceId);
             assert.strictEqual(actual.temperature, expected.temperature);
             assert.strictEqual(actual.pressure, expected.pressure);
             assert.strictEqual(actual.humidity, expected.humidity);
         }
 
-        console.log('PASS: Individual sensor values verified');
+        console.log('PASS: Device IDs and individual sensor values verified');
 
         for (const data of retrievedData) {
             assert.ok(data.timestamp instanceof Date);
@@ -67,7 +72,6 @@ async function testMultipleSensorData() {
 
         console.log('PASS: Sensor timestamps verified');
 
-        // Timestamp-based retrieval
         const endTime = new Date();
 
         const timeRangeData = await Telemetry.find({

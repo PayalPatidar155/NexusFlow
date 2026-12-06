@@ -1,4 +1,5 @@
 
+
 const mongoose = require('mongoose');
 const connectDB = require('../config/db');
 const Telemetry = require('../models/Telemetry');
@@ -6,6 +7,7 @@ const Telemetry = require('../models/Telemetry');
 function generateSensorData() {
     return {
         sensorId: 'MOCK_SENSOR_01',
+        deviceId: 'DEVICE_001',
         temperature: Number((20 + Math.random() * 60).toFixed(2)),
         pressure: Number((20 + Math.random() * 130).toFixed(2)),
         humidity: Number((30 + Math.random() * 60).toFixed(2)),
@@ -26,6 +28,7 @@ async function generateMockData() {
 
         console.log('PASS: Mock sensor data generated');
         console.log('PASS: Temperature, pressure and humidity generated');
+        console.log('PASS: Device ID included');
         console.log('PASS: Data saved to MongoDB');
         console.log('Total records inserted:', savedData.length);
 
