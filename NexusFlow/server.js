@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import http from "http";
 import { Server } from "socket.io";
 import workflowRoutes from "./routes/workflowRoutes.js";
+import { registerSocketHandlers } from "./sockets/socketHandler.js";
 
 import connectDB from "./config/db.js";
 
@@ -44,14 +45,8 @@ app.use("/api/workflows", workflowRoutes);
 
 
 // Socket connection
-io.on("connection", (socket) => {
-  console.log("Client connected:", socket.id);
 
-  socket.on("disconnect", () => {
-    console.log("Client disconnected:", socket.id);
-  });
-});
-
+registerSocketHandlers(io);
 // Start server
 const startServer = async () => {
   await connectDB();
