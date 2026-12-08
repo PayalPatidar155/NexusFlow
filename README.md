@@ -1,4 +1,3 @@
-
 ## Project Overview
 
 NexusFlow is a Visual IoT Telemetry and Rule Engine built using the MERN stack. It allows users to create visual workflows for monitoring IoT sensor data and generating alerts based on predefined conditions.
@@ -102,6 +101,8 @@ CLIENT_URL=http://localhost:5173
 NODE_ENV=development
 WEBHOOK_ALLOWED_HOSTS=
 ```
+
+`CLIENT_URL` is the frontend URL. The backend uses it for Socket.IO and Express CORS configuration.
 
 For webhook requests, configure `WEBHOOK_ALLOWED_HOSTS` with permitted HTTPS hostnames, separated by commas.
 
@@ -261,7 +262,9 @@ This project is developed collaboratively by a four-member team.
 ## Project Status
 
 The backend foundation and core rule-engine functionality have been implemented. Initial unit tests have passed successfully. Further testing, real-time telemetry integration, and complete frontend-backend integration are ongoing.
-=======
+
+---
+
 <h1 align="center">⚡ NexusFlow – Frontend</h1>
 
 <p align="center">
@@ -365,5 +368,3 @@ Open 👉 http://localhost:5173
 | 👤 Member 2 | 🔀 Workflow builder |
 | 👤 Member 3 | 🗄️ Backend |
 | 👤 Member 4 | [role] |
-
-
