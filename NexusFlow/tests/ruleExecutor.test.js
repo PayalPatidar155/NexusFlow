@@ -185,3 +185,4 @@ test("Should report webhook failure when URL is missing", async () => {
   assert.equal(webhookResult.status, "failed");
   assert.equal(webhookResult.message, "Webhook URL is required");
 });
+ 
