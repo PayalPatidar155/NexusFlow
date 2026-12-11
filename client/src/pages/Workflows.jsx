@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Plus, ArrowRight, ArrowDown } from "lucide-react";
 import { initialWorkflows } from "../data/workflowsData";
-
+//import { getWorkflows } from "../services/workflowService";
 const nodeColors = {
   Trigger: "border-blue-500 bg-blue-500/10 text-blue-300",
   Condition: "border-yellow-500 bg-yellow-500/10 text-yellow-300",
@@ -11,7 +11,19 @@ const nodeColors = {
 function Workflows() {
   const [workflows, setWorkflows] = useState(initialWorkflows);
   const [selectedId, setSelectedId] = useState(initialWorkflows[0].id);
-
+  const apiStatus = "demo mode";
+/*const [apiStatus, setApiStatus] = useState("loading");
+  useEffect(() => {
+    getWorkflows()
+    .then((res) => {
+      console.log("Workflows from API:", res.data.data);
+      setApiStatus(`connected (${res.data.count} saved)`);
+    })
+    .catch((err) => {
+      console.log("Workflows API error:", err.message);
+      setApiStatus("error");
+    });
+}, []);*/
   const toggleWorkflow = (id) => {
     setWorkflows((prev) =>
       prev.map((w) => (w.id === id ? { ...w, enabled: !w.enabled } : w))
@@ -26,6 +38,7 @@ function Workflows() {
         <div>
           <h1 className="text-2xl font-bold text-white">Workflows</h1>
           <p className="text-sm text-slate-400">Automation rules for your sensors</p>
+          <p className="text-xs text-slate-500">Backend: {apiStatus}</p>
         </div>
         <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
           <Plus size={16} /> New Workflow

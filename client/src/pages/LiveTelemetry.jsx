@@ -36,23 +36,25 @@ useEffect(() => {
   };
   const onResult = (result) => console.log("Workflow Result:", result);
   const onAlert = (alert) => console.log("New Alert Received:", alert);
+  const onError = (err) => console.log("Processing Error:", err);
 
   socket.on("telemetry:received", onTelemetry);
   socket.on("workflow:execution-result", onResult);
   socket.on("alert:new", onAlert);
-
+  socket.on("telemetry:Processing-error" ,onError);
   return () => {
     socket.off("telemetry:received", onTelemetry);
     socket.off("workflow:execution-result", onResult);
     socket.off("alert:new", onAlert);
+    socket.off("telemetry:Processing-error" ,onError);
   };
 }, []);
 
 const sendTest = () => {
+  console.log("Button clicked, connected:", socket.connected);
   socket.emit("telemetry:send", {
     sensorId: "TURBINE_01",
     value: 95,
-    values: [90, 92, 94, 95],
   });
 };
   // Runs every 2 seconds while isLive is true

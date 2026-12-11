@@ -4,7 +4,7 @@ import { devicesData } from "../data/devices";
 
 const statusStyles = {
   Online: "bg-green-100 text-green-700",
-  Offline: "bg-gray-200 text-gray-600",
+  Offline: "bg-gray-50 text-gray-700",
   Warning: "bg-yellow-100 text-yellow-700",
 };
 
