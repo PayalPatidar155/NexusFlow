@@ -4,6 +4,7 @@ export const sensors = [
   { id: "press-01", name: "Pressure", unit: "kPa", min: 90, max: 130, warnAbove: 120, color: "#3b82f6" },
   { id: "hum-01", name: "Humidity", unit: "%", min: 30, max: 80, warnAbove: 70, color: "#10b981" },
   { id: "vib-01", name: "Vibration", unit: "mm/s", min: 0, max: 10, warnAbove: 8, color: "#f59e0b" },
+  { id: "TURBINE_01", name: "TURBINE_01", unit: "RPM", min: 60, max: 110, warnAbove: 90, color: "#7c3aed" },
 ];
 
 // Random number between sensor min and max

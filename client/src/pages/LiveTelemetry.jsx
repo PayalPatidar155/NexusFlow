@@ -134,7 +134,7 @@ const sendTest = () => {
             {recentLog.map((row, i) => (
               <li key={i} className="flex justify-between py-2">
                 <span className="text-gray-500">{row.time}</span>
-                <span className="font-medium text-white">
+                <span className="font-medium text-gray-800">
                   {row.value} {selectedSensor.unit}
                 </span>
               </li>
