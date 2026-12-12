@@ -4,7 +4,10 @@ import dotenv from "dotenv";
 import http from "http";
 import { Server } from "socket.io";
 import workflowRoutes from "./routes/workflowRoutes.js";
+import alertRoutes from "./routes/alertRoutes.js";
 import { registerSocketHandlers } from "./sockets/socketHandler.js";
+import deviceRoutes from "./routes/deviceRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 import connectDB from "./config/db.js";
 
@@ -42,6 +45,9 @@ app.get("/", (req, res) => {
 
 // Workflow APIs
 app.use("/api/workflows", workflowRoutes);
+app.use("/api/alerts", alertRoutes);
+app.use("/api/devices", deviceRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 
 // Socket connection
