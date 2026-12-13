@@ -50,7 +50,7 @@ app.use("/api/devices", deviceRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 
 
-// Socket connection
+// Socket connection 
 
 registerSocketHandlers(io);
 // Start server
