@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, Plus, X } from "lucide-react";
 import { devicesData } from "../data/devices";
-
+import { getDevices } from "../services/deviceService";
 const statusStyles = {
   Online: "bg-green-100 text-green-700",
   Offline: "bg-gray-50 text-gray-700",
@@ -14,7 +14,17 @@ function Devices() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState({ name: "", type: "Temperature", location: "" });
+  const [apiStatus, setApiStatus] = useState("loading");
 
+useEffect(() => {
+  getDevices()
+    .then((res) => {
+      const list = res.data.data;
+      if (list && list.length > 0) setDevices(list);
+      setApiStatus("connected");
+    })
+    .catch(() => setApiStatus("offline, showing dummy data"));
+}, []);
   const filteredDevices = devices.filter((d) => {
     const matchesSearch =
       d.name.toLowerCase().includes(search.toLowerCase()) ||

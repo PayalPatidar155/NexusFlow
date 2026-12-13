@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AlertOctagon, AlertTriangle, Info, CheckCircle } from "lucide-react";
 import { initialAlerts } from "../data/alertsData";
-
+import { getAlerts } from "../services/alertService";
+import { socket } from "../socket";
 const severityStyles = {
   Critical: { badge: "bg-red-500/20 text-red-400", Icon: AlertOctagon },
   Warning: { badge: "bg-yellow-500/20 text-yellow-400", Icon: AlertTriangle },
@@ -13,7 +14,35 @@ const filters = ["All", "Critical", "Warning", "Info"];
 function Alerts() {
   const [alerts, setAlerts] = useState(initialAlerts);
   const [filter, setFilter] = useState("All");
+  const [apiStatus, setApiStatus] = useState("loading");
 
+useEffect(() => {
+  getAlerts()
+    .then((res) => {
+      const list = res.data.data;
+      if (list && list.length > 0) setAlerts(list);
+      setApiStatus("connected");
+    })
+    .catch(() => setApiStatus("offline, showing dummy data"));
+}, []);
+
+useEffect(() => {
+  const onAlert = (alert) => {
+    const sev = String(alert.severity || "Info");
+    const severity = sev.charAt(0).toUpperCase() + sev.slice(1).toLowerCase();
+    setAlerts((prev) => [
+      {
+        ...alert,
+        id: alert.id || alert._id || Date.now(),
+        status: alert.status || "Active",
+        severity: severityStyles[severity] ? severity : "Info",
+      },
+      ...prev,
+    ]);
+  };
+  socket.on("alert:new", onAlert);
+  return () => socket.off("alert:new", onAlert);
+}, []);
   const resolveAlert = (id) => {
     setAlerts((prev) =>
       prev.map((a) => (a.id === id ? { ...a, status: "Resolved" } : a))
@@ -30,6 +59,7 @@ function Alerts() {
       <div>
         <h1 className="text-2xl font-bold text-white">Alerts</h1>
         <p className="text-sm text-slate-400">{activeCount} active alerts</p>
+        <p className="text-xs text-slate-500">Backend: {apiStatus}</p>
       </div>
 
       {/* Filter buttons */}
