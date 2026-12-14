@@ -1,3 +1,4 @@
+import { activateWorkflow, deactivateWorkflow } from "../services/workflowService";
 import { useState, useEffect } from "react";
 import { Plus, ArrowRight, ArrowDown } from "lucide-react";
 import { initialWorkflows } from "../data/workflowsData";
@@ -24,12 +25,21 @@ function Workflows() {
       setApiStatus("error");
     });
 }, []);*/
-  const toggleWorkflow = (id) => {
-    setWorkflows((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, enabled: !w.enabled } : w))
-    );
-  };
+const toggleWorkflow = async (id) => {
+  const current = workflows.find((w) => w.id === id);
+  if (!current) return;
 
+  setWorkflows((prev) =>
+    prev.map((w) => (w.id === id ? { ...w, enabled: !w.enabled } : w))
+  );
+
+  try {
+    if (current.enabled) await deactivateWorkflow(id);
+    else await activateWorkflow(id);
+  } catch (err) {
+    console.log("Toggle API failed:", err.message);
+  }
+};
   const selected = workflows.find((w) => w.id === selectedId);
 
   return (
