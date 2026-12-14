@@ -37,8 +37,8 @@ useEffect(() => {
         }
 
         if (w.status === 'fulfilled') {
-          const count = w.value.data.count
-          if (count > 0) next.activeRules = count
+          const list = w.value.data.data || []
+          if (list.length > 0) next.activeRules = list.length
         }
 
         return next
