@@ -2,6 +2,7 @@ import { activateWorkflow, deactivateWorkflow } from "../services/workflowServic
 import { useState, useEffect } from "react";
 import { Plus, ArrowRight, ArrowDown } from "lucide-react";
 import { initialWorkflows } from "../data/workflowsData";
+import WorkflowForm from "../components/WorkflowForm";
 //import { getWorkflows } from "../services/workflowService";
 const nodeColors = {
   Trigger: "border-blue-500 bg-blue-500/10 text-blue-300",
@@ -12,6 +13,7 @@ const nodeColors = {
 function Workflows() {
   const [workflows, setWorkflows] = useState(initialWorkflows);
   const [selectedId, setSelectedId] = useState(initialWorkflows[0].id);
+  const [showForm, setShowForm] = useState(false);
   const apiStatus = "demo mode";
 /*const [apiStatus, setApiStatus] = useState("loading");
   useEffect(() => {
@@ -50,9 +52,13 @@ const toggleWorkflow = async (id) => {
           <p className="text-sm text-slate-400">Automation rules for your sensors</p>
           <p className="text-xs text-slate-500">Backend: {apiStatus}</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+          <button
+         onClick={() => setShowForm(true)}
+         className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
+         >
           <Plus size={16} /> New Workflow
         </button>
+        {showForm && <WorkflowForm onClose={() => setShowForm(false)} />}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
