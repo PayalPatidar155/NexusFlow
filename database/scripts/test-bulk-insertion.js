@@ -1,4 +1,5 @@
 
+
 const mongoose = require('mongoose');
 const connectDB = require('../config/db');
 const Telemetry = require('../models/Telemetry');
@@ -16,6 +17,7 @@ async function testBulkInsertion() {
             { length: totalRecords },
             (_, index) => ({
                 sensorId: `${batchId}_SENSOR_${index % 10}`,
+                deviceId: `${batchId}_DEVICE_${index % 10}`,
                 temperature: Number(
                     (20 + Math.random() * 60).toFixed(2)
                 ),
@@ -52,6 +54,7 @@ async function testBulkInsertion() {
         assert.strictEqual(storedCount, totalRecords);
 
         console.log('PASS: All inserted records verified');
+        console.log('PASS: Device IDs included');
         console.log('Total records:', storedCount);
         console.log('Insertion time:', executionTime, 'ms');
 

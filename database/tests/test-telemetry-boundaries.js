@@ -1,3 +1,4 @@
+
 const assert = require('assert');
 const Telemetry = require('../models/Telemetry');
 
@@ -10,6 +11,7 @@ async function testTelemetryBoundaries() {
     for (const [index, values] of validCases.entries()) {
         const telemetry = new Telemetry({
             sensorId: `BOUNDARY_SENSOR_${index + 1}`,
+            deviceId: `BOUNDARY_DEVICE_${index + 1}`,
             ...values
         });
 
@@ -31,6 +33,7 @@ async function testTelemetryBoundaries() {
     for (const values of invalidCases) {
         const telemetry = new Telemetry({
             sensorId: 'INVALID_BOUNDARY_SENSOR',
+            deviceId: 'INVALID_BOUNDARY_DEVICE',
             ...values
         });
 
