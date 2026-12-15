@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const workflowSchema = new mongoose.Schema(
@@ -7,38 +8,33 @@ const workflowSchema = new mongoose.Schema(
       required: true,
       trim: true
     },
-
     description: {
       type: String,
       default: ""
     },
-
     nodes: {
-      type: Array,
-      required: true
+      type: [mongoose.Schema.Types.Mixed],
+      default: []
     },
-
     edges: {
-      type: Array,
-      required: true
+      type: [mongoose.Schema.Types.Mixed],
+      default: []
     },
-
     isActive: {
       type: Boolean,
       default: false
     },
-
     status: {
       type: String,
-      enum: ["draft", "active", "inactive", "error"],
-      default: "draft"
+      enum: ["active", "inactive"],
+      default: "inactive"
     }
   },
-  {
-    timestamps: true
-  }
+  { timestamps: true }
 );
 
-const Workflow = mongoose.model("Workflow", workflowSchema);
+const Workflow =
+  mongoose.models.Workflow ||
+  mongoose.model("Workflow", workflowSchema);
 
 export default Workflow;

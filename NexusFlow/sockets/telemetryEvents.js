@@ -1,11 +1,31 @@
 
 import { publishTelemetry } from "../services/telemetryService.js";
 import { processTelemetry } from "../services/telemetryWorkflowService.js";
+import Device from "../models/Device.js";
 
 export const handleTelemetryEvent = async (io, telemetry) => {
   try {
     // Publish telemetry
     const data = publishTelemetry(telemetry);
+    
+    // Register or update device in MongoDB
+      await Device.findOneAndUpdate(
+     { sensorId: data.sensorId },
+    {
+    $set: {
+      status: "active",
+      lastSeen: new Date()
+    },
+    $setOnInsert: {
+      name: data.sensorId
+    }
+   },
+    {
+    upsert: true,
+    new: true,
+    runValidators: true
+  }
+);
 
     // Event 1: Send received telemetry
     io.emit("telemetry:received", data);
